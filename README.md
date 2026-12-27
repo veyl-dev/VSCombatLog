@@ -28,7 +28,7 @@ A lightweight Paper plugin that converts the supplied combat-tag Skript into a s
 Edit `config.yml`, then run `/combat reload` after changing settings.
 
 ## Build
-Run `mvn clean package`. The output is `target/VSCombatLog-1.0.0.jar`.
+Run `mvn clean package`. The output is `target/VSCombatLog-1.0.1.jar`.
 
 ## Notes
-The original Skript's allowed-command option is represented as a YAML list of root command labels. Combat logout punishment is persisted to `data.yml` so it survives restarts.
+The original Skript's allowed-command option is represented as a YAML list of root command labels. Combat logout punishment and player bypass preferences are persisted to `data.yml` so they survive restarts.
