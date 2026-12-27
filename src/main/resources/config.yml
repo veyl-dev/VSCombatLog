@@ -1,0 +1,36 @@
+# VSCombatLog | Veyl Studio
+combat:
+  duration-seconds: 15
+  update-interval-ticks: 10
+  actionbar:
+    enabled: true
+  glowing:
+    enabled: true
+  logout-punishment:
+    enabled: true
+    message-player: true
+  command-blocking:
+    enabled: true
+    # Commands are matched by their root label (without the slash).
+    allowed:
+      - combat
+      - gmc
+  debug: false
+
+permissions:
+  admin: vscombatlog.admin
+
+messages:
+  prefix: "<bold><gradient:#71F521:#36D9FF>VSCOMBATLOG</gradient></bold> <dark_gray>»</dark_gray> "
+  no-permission: "<#ff3c3c>You don't have permission to use this command!"
+  usage: "<#ff3c3c>Usage: <white>/combat <set|bypass> [player]"
+  player-not-found: "<#ff3c3c>That player is not online!"
+  combat-command-blocked: "<#e64545>You can't use commands in combat!"
+  bypass-enabled: "<#3ce65a>You are now bypassing combat!"
+  bypass-disabled: "<#e64545>You are no longer bypassing combat!"
+  combat-ended: "<#3ce65a>You are no longer in combat!"
+  reload-success: "<#3ce65a>Configuration reloaded successfully."
+  combat-actionbar: "<#e64545>You are in combat for <bold>{seconds}</bold> seconds."
+  admin-combat-set: "<#3ce65a>Combat has been enabled for <white>{player}<#3ce65a>."
+  logout-punishment: "<#ff3c3c>You logged out during combat and were eliminated."
+  debug-hit: "<dark_gray>[<light_purple>Debug<dark_gray>] <white>{attacker} hit {victim}"
