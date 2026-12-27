@@ -33,13 +33,8 @@ public final class CombatManager {
         dataFile = new File(plugin.getDataFolder(), "data.yml");
         if (!plugin.getDataFolder().exists()) plugin.getDataFolder().mkdirs();
         data = YamlConfiguration.loadConfiguration(dataFile);
-        for (String value : data.getStringList("combat-logged")) {
-            try {
-                combatLogged.add(UUID.fromString(value));
-            } catch (IllegalArgumentException ignored) {
-                plugin.getLogger().warning("Ignoring invalid UUID in data.yml: " + value);
-            }
-        }
+        loadUuidSet("combat-logged", combatLogged);
+        loadUuidSet("bypass", bypass);
         reloadSettings();
     }
 
@@ -64,9 +59,11 @@ public final class CombatManager {
     public void toggleBypass(Player player) {
         UUID id = player.getUniqueId();
         if (bypass.remove(id)) {
+            persist();
             messages.actionBar(player, "bypass-disabled");
         } else {
             bypass.add(id);
+            persist();
             clearCombat(player, false);
             messages.actionBar(player, "bypass-enabled");
         }
@@ -118,8 +115,19 @@ public final class CombatManager {
         }
     }
 
+    private void loadUuidSet(String path, Set<UUID> target) {
+        for (String value : data.getStringList(path)) {
+            try {
+                target.add(UUID.fromString(value));
+            } catch (IllegalArgumentException ignored) {
+                plugin.getLogger().warning("Ignoring invalid UUID in data.yml: " + value);
+            }
+        }
+    }
+
     private void persist() {
         data.set("combat-logged", combatLogged.stream().map(UUID::toString).toList());
+        data.set("bypass", bypass.stream().map(UUID::toString).toList());
         try {
             data.save(dataFile);
         } catch (IOException exception) {
