@@ -27,5 +27,5 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: VSCombatLog-1.0.0
-          path: target/VSCombatLog-1.0.0.jar
+          name: VSCombatLog-1.0.1
+          path: target/VSCombatLog-1.0.1.jar
