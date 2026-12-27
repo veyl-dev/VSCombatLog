@@ -11,7 +11,7 @@ combat:
     message-player: true
   command-blocking:
     enabled: true
-    # Commands are matched by their root label (without the slash).
+    # Commands are matched by their root command label (without the slash).
     allowed:
       - combat
       - gmc
@@ -23,7 +23,7 @@ permissions:
 messages:
   prefix: "<bold><gradient:#71F521:#36D9FF>VSCOMBATLOG</gradient></bold> <dark_gray>»</dark_gray> "
   no-permission: "<#ff3c3c>You don't have permission to use this command!"
-  usage: "<#ff3c3c>Usage: <white>/combat <set|bypass> [player]"
+  usage: "<#ff3c3c>Usage: <white>/combat <set|bypass|reload> [player]"
   player-not-found: "<#ff3c3c>That player is not online!"
   combat-command-blocked: "<#e64545>You can't use commands in combat!"
   bypass-enabled: "<#3ce65a>You are now bypassing combat!"
