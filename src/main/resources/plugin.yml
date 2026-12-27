@@ -1,5 +1,5 @@
 name: VSCombatLog
-version: 1.0.0
+version: 1.0.1
 main: studio.veyl.vscombatlog.VSCombatLog
 api-version: '1.21.11'
 author: Veyl Studio
@@ -7,7 +7,7 @@ description: Configurable PvP combat tagging and logout punishment.
 commands:
   combat:
     description: Manage combat tags and bypass mode.
-    usage: /combat <set|bypass> [player]
+    usage: /combat <set|bypass|reload> [player]
 permissions:
   vscombatlog.admin:
     description: Allows access to VSCombatLog administration commands.
