@@ -19,7 +19,7 @@ public final class VSCombatLog extends JavaPlugin {
             command.setExecutor(executor);
             command.setTabCompleter(executor);
         }
-        getLogger().info("VSCombatLog 1.0.0 enabled.");
+        getLogger().info("VSCombatLog 1.0.1 enabled.");
     }
 
     @Override
